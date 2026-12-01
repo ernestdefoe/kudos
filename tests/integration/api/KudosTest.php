@@ -299,6 +299,7 @@ class KudosTest extends TestCase
         $failing = $this->createStub(\Flarum\Notification\NotificationSyncer::class);
         $failing->method('sync')->willThrowException(new \RuntimeException('mail server down'));
         $container->instance(\Flarum\Notification\NotificationSyncer::class, $failing);
+
         try {
             $container->make(Spotlights::class)->run();
             $this->fail('the reward run should have failed');
