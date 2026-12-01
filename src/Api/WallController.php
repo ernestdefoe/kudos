@@ -18,7 +18,7 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * GET /api/kudos[?week=2026-11-09][&before=id][&queue=1]
+ * GET /api/kudos[?week=2026-11-09][&before=id][&queue=1].
  *
  * One week of the wall, newest first, 48 cards a page. The first page also
  * carries the week's total, its spotlight (for the current week: last
