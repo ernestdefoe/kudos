@@ -118,5 +118,6 @@ return [
     (new Extend\Conditional())
         ->whenExtensionEnabled('flarum-gdpr', fn () => [
             (new UserData())->addType(KudosData::class),
+            (new Extend\Event())->listen(\Flarum\Gdpr\Events\Erased::class, \ErnestDefoe\Kudos\Gdpr\ForgetSpotlight::class),
         ]),
 ];

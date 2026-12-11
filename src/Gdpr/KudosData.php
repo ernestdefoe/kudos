@@ -4,7 +4,6 @@ namespace ErnestDefoe\Kudos\Gdpr;
 
 use ErnestDefoe\Kudos\Kudos;
 use ErnestDefoe\Kudos\Spotlight;
-use ErnestDefoe\Kudos\Spotlights;
 use Flarum\Gdpr\Data\Type;
 
 /**
@@ -70,7 +69,9 @@ class KudosData extends Type
     {
         Kudos::query()->where('receiver_id', $this->user->id)->delete();
         Spotlight::query()->where('user_id', $this->user->id)->update(['user_id' => null]);
-        resolve('db')->table('kudos_givers')->where('user_id', $this->user->id)->delete();
-        resolve(Spotlights::class)->forget();
+        // flarum/gdpr builds data types with `new` and fixed arguments, so nothing can be injected
+        // here: the member's own connection is the database, and ForgetSpotlight clears the cached
+        // spotlight once the erasure is done.
+        $this->user->getConnection()->table('kudos_givers')->where('user_id', $this->user->id)->delete();
     }
 }

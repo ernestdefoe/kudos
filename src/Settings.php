@@ -5,6 +5,7 @@ namespace ErnestDefoe\Kudos;
 use Flarum\Group\Group;
 use Flarum\Settings\SettingsRepositoryInterface;
 use Flarum\User\User;
+use Illuminate\Contracts\Config\Repository as Config;
 
 /** Every knob, read with its default and clamped, so a bad saved value can't hand out unlimited kudos. */
 final class Settings
@@ -37,7 +38,10 @@ final class Settings
     /** The card designs a giver picks from (art in less/cards.less). */
     public const STYLES = ['sunrise', 'meadow', 'tide', 'confetti', 'starlight', 'letterpress'];
 
-    public function __construct(private readonly SettingsRepositoryInterface $settings)
+    public function __construct(
+        private readonly SettingsRepositoryInterface $settings,
+        private readonly Config $config,
+    )
     {
     }
 
@@ -97,7 +101,7 @@ final class Settings
             (string) $this->settings->get('ernestdefoe-festoon.timezone'),
             (string) $this->settings->get('ernestdefoe-fanfare.timezone'),
             (string) (json_decode((string) $this->settings->get('ernestdefoe-logo-manager.config'), true)['seasons']['timezone'] ?? ''),
-            (string) (resolve('config')['app.timezone'] ?? ''),
+            (string) $this->config->get('app.timezone', ''),
         ];
         foreach ($candidates as $zone) {
             if ($zone !== '' && in_array($zone, timezone_identifiers_list(), true)) {

@@ -9,8 +9,10 @@ use Flarum\Group\Group;
 use Flarum\Notification\NotificationSyncer;
 use Flarum\User\User;
 use Illuminate\Contracts\Cache\Repository as Cache;
+use Illuminate\Contracts\Container\Container;
 use Illuminate\Database\ConnectionInterface;
 use Psr\Log\LoggerInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * The weekly spotlight: the most-thanked member of the week that just ended.
@@ -48,6 +50,9 @@ class Spotlights
         private readonly ExtensionManager $extensions,
         private readonly Cache $cache,
         private readonly LoggerInterface $log,
+        private readonly TranslatorInterface $translator,
+        // FoF Badges is optional: its BadgeAwarder can only be made once we know it is installed.
+        private readonly Container $container,
     ) {
     }
 
@@ -204,9 +209,9 @@ class Spotlights
         if (! $badge) {
             return;
         }
-        [$userBadge, $created] = resolve(\FoF\Badges\BadgeAwarder::class)->award($user, $badge, \FoF\Badges\UserBadge::GRANTED_BY_API);
+        [$userBadge, $created] = $this->container->make(\FoF\Badges\BadgeAwarder::class)->award($user, $badge, \FoF\Badges\UserBadge::GRANTED_BY_API);
         if ($created) {
-            $userBadge->reason = mb_substr((string) resolve('translator')->trans('ernestdefoe-kudos.lib.badge_reason', ['{week}' => $spotlight->weekKey()]), 0, 500);
+            $userBadge->reason = mb_substr((string) $this->translator->trans('ernestdefoe-kudos.lib.badge_reason', ['{week}' => $spotlight->weekKey()]), 0, 500);
             $userBadge->save();
         }
         Spotlight::query()->whereKey($spotlight->id)->update(['badge_id' => (int) $badge->id]);

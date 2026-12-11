@@ -553,5 +553,14 @@ class KudosTest extends TestCase
 
         $this->app()->getContainer()->make(KudosData::class, ['user' => User::query()->findOrFail(self::BO), 'erasureRequest' => null])->delete();
         $this->assertSame(0, Kudos::query()->where('receiver_id', self::BO)->orWhere('giver_id', self::BO)->count());
+        $this->assertSame(0, $this->database()->table('kudos_givers')->where('user_id', self::BO)->count());
+
+        // Once the erasure is done, the cached spotlight (which may name the member) is dropped.
+        $cache = $this->app()->getContainer()->make(\Illuminate\Contracts\Cache\Repository::class);
+        $cache->forever(\ErnestDefoe\Kudos\Spotlights::CACHE_KEY, ['user' => 'bo']);
+        $bo = User::query()->findOrFail(self::BO);
+        $this->app()->getContainer()->make(\Illuminate\Contracts\Events\Dispatcher::class)
+            ->dispatch(new \Flarum\Gdpr\Events\Erased('bo', 'bo@machine.local', 'deletion', $bo));
+        $this->assertFalse($cache->has(\ErnestDefoe\Kudos\Spotlights::CACHE_KEY));
     }
 }

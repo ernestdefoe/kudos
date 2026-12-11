@@ -4,6 +4,7 @@ namespace ErnestDefoe\Kudos;
 
 use Carbon\Carbon;
 use Flarum\User\User;
+use Illuminate\Database\ConnectionInterface;
 
 /**
  * What moderators do: approve a queued kudos, hide (or bring back) a note,
@@ -12,8 +13,10 @@ use Flarum\User\User;
  */
 class Moderation
 {
-    public function __construct(private readonly Giving $giving)
-    {
+    public function __construct(
+        private readonly Giving $giving,
+        private readonly ConnectionInterface $db,
+    ) {
     }
 
     public function approve(Kudos $kudos): void
@@ -45,6 +48,6 @@ class Moderation
     {
         $kudos->delete();
         // The receiver's alert goes with it (core hides alerts whose subject is gone, this tidies the row).
-        resolve('db')->table('notifications')->where('type', 'kudosReceived')->where('subject_id', $kudos->id)->delete();
+        $this->db->table('notifications')->where('type', 'kudosReceived')->where('subject_id', $kudos->id)->delete();
     }
 }
