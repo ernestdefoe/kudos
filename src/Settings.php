@@ -41,8 +41,7 @@ final class Settings
     public function __construct(
         private readonly SettingsRepositoryInterface $settings,
         private readonly Config $config,
-    )
-    {
+    ) {
     }
 
     public function baseAllowance(): int
