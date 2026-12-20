@@ -75,7 +75,8 @@ html:not(#x-hi) .KudosPage .KudosPage-title {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 7px 14px 7px 10px;
+  padding-block: 7px;
+  padding-inline: 10px 14px;
   border-radius: 999px;
   background: var(--control-bg);
   color: var(--control-color);
@@ -184,7 +185,7 @@ html:not(#x-hi) .Button.KudosGive-send {
     color: var(--kudos-accent);
   }
   .Button-badge {
-    margin-left: 4px;
+    margin-inline-start: 4px;
     background: var(--kudos-accent);
     color: #fff;
   }
@@ -212,7 +213,7 @@ html:not(#x-hi) .Button.KudosGive-send {
 }
 .KudosSpotlight-rays {
   position: absolute;
-  right: -60px;
+  inset-inline-end: -60px;
   top: -80px;
   width: 280px;
   height: 280px;
@@ -238,7 +239,7 @@ html:not(#x-hi) .Button.KudosGive-send {
 .KudosSpotlight-medal,
 .KudosBanner-star {
   position: absolute;
-  right: -6px;
+  inset-inline-end: -6px;
   bottom: -4px;
   display: flex;
   align-items: center;
@@ -407,7 +408,8 @@ html:not(#x-hi) .KudosPage .KudosArchive-week {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 12px 44px 12px 14px;
+  padding-block: 12px;
+  padding-inline: 14px 44px;
   margin-bottom: 16px;
   border-radius: 16px;
   color: #3b2507;
@@ -426,7 +428,7 @@ html:not(#x-hi) .KudosPage .KudosArchive-week {
     width: 20px;
     height: 20px;
     font-size: 9px;
-    right: -5px;
+    inset-inline-end: -5px;
     bottom: -3px;
   }
 }
@@ -465,7 +467,7 @@ html:not(#x-hi) .KudosBanner .Button.KudosBanner-cta {
 html:not(#x-hi) .KudosBanner .Button.KudosBanner-close {
   position: absolute;
   top: 6px;
-  right: 6px;
+  inset-inline-end: 6px;
   color: inherit;
   opacity: 0.6;
   &:hover {
@@ -481,7 +483,7 @@ html:not(#x-hi) .KudosBanner .Button.KudosBanner-close {
     flex: 1 1 calc(100% - 64px);
   }
   html:not(#x-hi) .KudosBanner .Button.KudosBanner-cta {
-    margin-left: 58px;
+    margin-inline-start: 58px;
   }
   .KudosSpotlight {
     flex-wrap: wrap;
@@ -491,7 +493,7 @@ html:not(#x-hi) .KudosBanner .Button.KudosBanner-close {
     flex: 1 1 calc(100% - 90px);
   }
   html:not(#x-hi) .KudosSpotlight .Button.KudosSpotlight-cta {
-    margin-left: 82px;
+    margin-inline-start: 82px;
   }
   .KudosSpotlight-name {
     font-size: 19px;
@@ -563,7 +565,8 @@ html:not(#x-hi) .KudosProfile .KudosProfile-week {
   align-items: center;
   gap: 8px;
   max-width: 100%;
-  padding: 5px 12px 5px 5px;
+  padding-block: 5px;
+  padding-inline: 5px 12px;
   border-radius: 999px;
   background: var(--control-bg);
   color: var(--control-color);
@@ -633,7 +636,8 @@ html:not(#x-hi) .KudosProfile .KudosProfile-week {
 }
 .KudosGive-post {
   margin-top: 8px;
-  padding: 6px 6px 6px 12px;
+  padding-block: 6px;
+  padding-inline: 12px 6px;
   font-size: 13px;
 }
 .KudosGive-chosenName {
@@ -652,7 +656,7 @@ html:not(#x-hi) .KudosProfile .KudosProfile-week {
   white-space: nowrap;
 }
 html:not(#x-hi) .KudosGiveModal .Button.KudosGive-change {
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--kudos-accent);
 }
 .KudosGive-warn {
@@ -668,7 +672,7 @@ html:not(#x-hi) .KudosGiveModal .Button.KudosGive-change {
 }
 .KudosGive-spinner {
   position: absolute;
-  right: 12px;
+  inset-inline-end: 12px;
   top: 10px;
 }
 .KudosGive-results {
@@ -691,7 +695,7 @@ html:not(#x-hi) .KudosGiveModal .Button.KudosGive-change {
   border-radius: 8px;
   background: none;
   color: var(--text-color);
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   min-width: 0;
   .Avatar {
@@ -716,7 +720,7 @@ html:not(#x-hi) .KudosGiveModal .Button.KudosGive-change {
 .KudosGive-resultUser {
   color: var(--muted-color);
   font-size: 12px;
-  margin-right: auto;
+  margin-inline-end: auto;
 }
 .KudosGive-none {
   margin: 8px 0 0;
@@ -728,7 +732,7 @@ html:not(#x-hi) .KudosGiveModal .Button.KudosGive-change {
   min-height: 80px;
 }
 .KudosGive-counter {
-  text-align: right;
+  text-align: end;
   margin-top: -6px !important;
   font-size: 12px;
   color: var(--muted-color);
@@ -766,6 +770,11 @@ html:not(#x-hi) .KudosGiveModal .Button.KudosGive-change {
   color: var(--text-color);
   .icon {
     color: var(--kudos-accent);
-    margin-right: 4px;
+    margin-inline-end: 4px;
   }
+}
+
+// The week arrows point the reading way: mirrored in a right-to-left forum, as core's back button is.
+.KudosWeekBar-step .icon {
+  &:dir(rtl) { transform: rotateY(180deg); }
 }
